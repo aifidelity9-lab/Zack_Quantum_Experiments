@@ -29,14 +29,26 @@ Our simulation results show a strong correlation between two entangled qubits:
 
 ---
 
-## 🛠️ Modern Tech Stack & Architecture
+## 🛠️ Remote Lab Connectivity & Workflows
 
-This lab utilizes a **Client-Server / Headless Architecture**, separating computation from visualization:
+To achieve a professional, isolated development environment, we use a **Client-Server / Headless Architecture**.
 
-- **OS**: Windows 11 with **WSL2 (Ubuntu)** for a native Linux kernel.
-- **Python Engine**: Managed by **uv** (Rust-based), providing 10-100x faster dependency resolution.
-- **Editor**: **VS Code Remote-WSL** for seamless coding in Linux with Windows UI.
-- **Visualization**: **Jupyter Notebooks** with SVG rendering and Matplotlib for high-fidelity quantum state histograms.
+### 1. VS Code Remote-WSL (The IDE Bridge)
+This allows you to use Windows VS Code to edit files and run code directly inside the Linux kernel:
+1.  **Install**: Extension `Remote - WSL`.
+2.  **Connect**: Click the **`><`** icon in the bottom-left corner of VS Code.
+3.  **Command**: Select **"Connect to WSL"**.
+4.  **Result**: Your terminal and environment are now natively Linux-based.
+
+### 2. Jupyter Headless Workflow (Client-Server Mode)
+Run heavy quantum simulations in WSL and visualize them in your favorite Windows browser:
+1.  **Start Server (WSL)**: 
+    ```bash
+    uv run jupyter notebook --no-browser
+    ```
+2.  **Handshake**: Copy the URL with the `token=...` from the WSL terminal.
+3.  **Visualize (Windows)**: Paste the URL into **Chrome/Edge** on Windows.
+4.  **Localhost Forwarding**: WSL2 automatically tunnels the **8888** port to your Windows host.
 
 ---
 
@@ -58,8 +70,7 @@ If you have **uv** installed, you can replicate this environment in seconds:
 3. **Run Experiment**:
    ```bash
    uv run python app/experiment1.py
-   # Or open jupyter
-   uv run jupyter notebook
+   # Or open jupyter via VS Code / Browser
    ```
 
 ---
